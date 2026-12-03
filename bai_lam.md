@@ -1,28 +1,28 @@
 # Bài làm Applied AI
 
-Họ tên:
-Mã sinh viên:
-Lớp:
-Repository:
-Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot):
+Họ tên: Lu Nhựt Đình
+Mã sinh viên: N24DTCN022
+Lớp: HCM-KS24_CNTT1
+Repository: https://github.com/DinhLuIT/HCM-KS24-CNTT1_AppliedAI_DanhGiaNangLuc
+Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): gemini
 
 ## 1. Nhật ký dùng AI (Mục 4.4 – tối thiểu 5 dòng, mỗi dòng đủ 4 cột)
 
-| # | Bạn hỏi / giao việc gì cho AI | AI trả lời / sinh ra gì (tóm tắt) | Bạn giữ, sửa hay bỏ – vì sao | Bạn kiểm chứng bằng cách nào (lệnh, test, kết quả) |
-|---|---|---|---|---|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
-| 5 |  |  |  |  |
+| #   | Bạn hỏi / giao việc gì cho AI | AI trả lời / sinh ra gì (tóm tắt) | Bạn giữ, sửa hay bỏ – vì sao | Bạn kiểm chứng bằng cách nào (lệnh, test, kết quả) |
+| --- | ----------------------------- | --------------------------------- | ---------------------------- | -------------------------------------------------- |
+| 1   |                               |                                   |                              |                                                    |
+| 2   |                               |                                   |                              |                                                    |
+| 3   |                               |                                   |                              |                                                    |
+| 4   |                               |                                   |                              |                                                    |
+| 5   |                               |                                   |                              |                                                    |
 
 ## 2. Lỗi đã sửa (Mục 4.1)
 
 | Lỗi | Nguyên nhân (tệp, dòng) | Cách sửa | Test chứng minh |
-|---|---|---|---|
-| B1 |  |  |  |
-| B2 |  |  |  |
-| B3 |  |  |  |
+| --- | ----------------------- | -------- | --------------- |
+| B1  |                         |          |                 |
+| B2  |                         |          |                 |
+| B3  |                         |          |                 |
 
 ## 3. Tính năng AI POST /api/ai/recommendations (Mục 4.3)
 
