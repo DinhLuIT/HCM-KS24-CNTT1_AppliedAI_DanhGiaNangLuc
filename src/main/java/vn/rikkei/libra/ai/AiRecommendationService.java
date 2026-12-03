@@ -61,7 +61,8 @@ public class AiRecommendationService {
 
         CacheEntry cached = cache.get(cacheKey);
         if (cached != null && Instant.now().isBefore(cached.expiresAt())) {
-            return cached.response();
+            AiRecommendationResponse hit = cached.response();
+            return new AiRecommendationResponse(trimmedQuery, hit.items(), hit.model());
         }
 
         List<Book> availableBooks = bookRepository.findByAvailableCopiesGreaterThanOrderByIdAsc(0);
