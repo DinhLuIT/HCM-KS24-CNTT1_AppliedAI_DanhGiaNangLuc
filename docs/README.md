@@ -7,6 +7,7 @@ Read this file and the companion docs in `docs/` before making any code changes:
 - [architecture-and-codebase.md](./architecture-and-codebase.md) — Current codebase map, H2 MySQL-mode schema, sample data behavior, and exact locations of the 3 starter bugs.
 - [api-and-ai-specs.md](./api-and-ai-specs.md) — Full technical specification for all existing endpoints, new loan endpoints, the LLM book recommendation endpoint, error contracts, and advanced criteria.
 - [exam-workflow-and-log.md](./exam-workflow-and-log.md) — Execution sequence, commit checkpoints, secret hygiene, and `bai_lam.md` logging requirements.
+- [librahub.postman_collection.json](./librahub.postman_collection.json) — Postman v2.1.0 collection covering all 7 API endpoints (books, loans, reader loans, and AI recommendations) for interactive manual testing.
 
 ---
 
