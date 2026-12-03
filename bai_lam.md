@@ -11,8 +11,8 @@ Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): gemini
 | #   | Bạn hỏi / giao việc gì cho AI | AI trả lời / sinh ra gì (tóm tắt) | Bạn giữ, sửa hay bỏ – vì sao | Bạn kiểm chứng bằng cách nào (lệnh, test, kết quả) |
 | --- | ----------------------------- | --------------------------------- | ---------------------------- | -------------------------------------------------- |
 | 1   | Yêu cầu AI đọc `exam_appliedAI.pdf` và mã nguồn, tóm tắt lộ trình làm bài và tạo thư mục `docs/` bằng tiếng Anh để nạp ngữ cảnh cho các phiên chat sau. | Giải thích từng mục đề thi, chỉ ra 3 lỗi gốc (B1–B3) và sinh `docs/` (`README.md`, `architecture-and-codebase.md`, `api-and-ai-specs.md`, `exam-workflow-and-log.md`) kèm đề xuất rules/skills/hooks. | Giữ bộ `docs/` và siết thêm các edge case kỹ thuật (`status`, `Retry-After`, cache); bỏ rules/skills/hooks để tự chủ động trao đổi và kiểm soát từng bước với AI thay vì chạy tự động trọn gói. | Đọc đối chiếu `docs/` với `exam_appliedAI.pdf` và mã nguồn gốc; kiểm tra `git status` và quét chuỗi khoá đảm bảo không lộ API key, `TuKiemTraTest.java` còn nguyên. |
-| 2   |                               |                                   |                              |                                                    |
-| 3   |                               |                                   |                              |                                                    |
+| 2   | Yêu cầu AI đọc `docs/` và 4 file book/loan để giải thích luồng xử lý, chỉ rõ vị trí 3 lỗi B1–B3, đề xuất cách sửa tối thiểu và lệnh `curl` tái hiện trước khi sửa code. | Giải thích luồng xử lý, chỉ rõ vị trí B1 (`BookRepository.java:13-15`), B2 (`LoanService.java:39`), B3 (`LoanService.java:51`), đề xuất sửa tối thiểu và bộ lệnh `curl` theo `data.sql`. | Giữ phân tích và phương án sửa; chưa cho sửa file ngay để tự kiểm tra và xác nhận hiện tượng lỗi trước. | Đối chiếu trực tiếp các dòng mã nguồn liên quan và tự kiểm tra xác nhận hiện tượng lỗi trước khi giao AI sửa. |
+| 3   | Giao AI sửa tối thiểu B1–B3, viết file test JUnit 5 riêng (không hardcode dữ liệu mẫu, dùng `@Transactional`) và chạy `./gradlew test`. | Sửa `BookRepository.java`, `LoanService.java` và tạo `BugFixesB1B2B3Test.java`. Lần chạy test đầu phát hiện nhầm lẫn khi edit đổi cả dòng `borrow` (`- 1` thành `+ 1`), đã sửa lại dòng 33 và chạy lại. | Giữ bản sửa cuối cùng trong `BookRepository.java`, `LoanService.java` và `BugFixesB1B2B3Test.java`; giữ nguyên `TuKiemTraTest.java`. | Chạy `./gradlew test` đạt 5/5 pass (`BugFixesB1B2B3Test`: 3/3, `TuKiemTraTest`: 2/2) và `git diff src/test/java/vn/rikkei/libra/TuKiemTraTest.java` trống. |
 | 4   |                               |                                   |                              |                                                    |
 | 5   |                               |                                   |                              |                                                    |
 
@@ -20,9 +20,9 @@ Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): gemini
 
 | Lỗi | Nguyên nhân (tệp, dòng) | Cách sửa | Test chứng minh |
 | --- | ----------------------- | -------- | --------------- |
-| B1  |                         |          |                 |
-| B2  |                         |          |                 |
-| B3  |                         |          |                 |
+| B1  | `BookRepository.java` (dòng 13–15): JPQL `search` chỉ lọc `b.title like concat('%', :kw, '%')`, thiếu `b.author` và phân biệt hoa/thường. | Dùng `lower(b.title) like lower(concat('%', :kw, '%')) or lower(b.author) like lower(concat('%', :kw, '%'))`. | `BugFixesB1B2B3Test#b1_searchMatchesTitleAndAuthorCaseInsensitively` (`./gradlew test` pass) |
+| B2  | `LoanService.java` (dòng 39): `borrow` gọi `today.plusWeeks(LOAN_DAYS)` (`LOAN_DAYS = 14`) nên cộng thành 14 tuần thay vì 14 ngày. | Đổi thành `today.plusDays(LOAN_DAYS)`. | `BugFixesB1B2B3Test#b2_borrowSetsDueDateTo14DaysAndDecrementsAvailableCopies` (`./gradlew test` pass) |
+| B3  | `LoanService.java` (dòng 51): `returnBook` viết `book.getAvailableCopies() - 1` khiến số bản khả dụng bị trừ khi trả sách. | Đổi thành `book.getAvailableCopies() + 1`. | `BugFixesB1B2B3Test#b3_returnBookIncrementsAvailableCopiesByOne` (`./gradlew test` pass) |
 
 ## 3. Tính năng AI POST /api/ai/recommendations (Mục 4.3)
 
